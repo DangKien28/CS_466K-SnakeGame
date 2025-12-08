@@ -18,7 +18,6 @@ class SettingsScreen:
         self.screen.fill(BLACK)
         draw_text_center(self.screen, "Speed", self.font_title, BLUE, SCREEN_WIDTH/2, 100)
 
-        # Cập nhật màu nút dựa trên tốc độ hiện tại
         current_speed = GAME_CONFIG['speed']
         self.btn_slow.color = GREEN if current_speed == 10 else GRAY
         self.btn_normal.color = GREEN if current_speed == 15 else GRAY

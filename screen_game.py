@@ -13,7 +13,6 @@ class GameScreen:
         self.font_text = pygame.font.SysFont("Arial", 30)
         self.font_title = pygame.font.SysFont("Arial", 50, bold=True)
         
-        # Nút cho màn hình Game Over
         self.btn_restart = Button(200, 400, 180, 50, "Play again", self.font_text)
         self.btn_home = Button(420, 400, 180, 50, "Home Menu", self.font_text)
         
@@ -26,7 +25,7 @@ class GameScreen:
         self.score = 0
         self.is_paused = True
         self.is_game_over = False
-        self.saved_to_db = False # Cờ kiểm tra đã lưu điểm chưa
+        self.saved_to_db = False
 
     def run(self, events):
         self.screen.fill(BLACK)
@@ -37,7 +36,6 @@ class GameScreen:
             return self.logic_game_over(events)
 
     def logic_playing(self, events):
-        # 1. Xử lý input
         for event in events:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_SPACE:
@@ -48,22 +46,16 @@ class GameScreen:
                     elif event.key == pygame.K_UP: self.snake.change_direction('UP')
                     elif event.key == pygame.K_DOWN: self.snake.change_direction('DOWN')
 
-        # 2. Cập nhật logic (nếu không pause)
         if not self.is_paused:
             self.snake.move()
-            self.snake.grow() # <--- THÊM DÒNG NÀY: Luôn cập nhật vị trí đầu mới vào thân
+            self.snake.grow()
             
-            # Ăn mồi
             if self.snake.x == self.food.x and self.snake.y == self.food.y:
                 self.food.spawn()
-                # self.snake.grow() <-- XÓA DÒNG NÀY (Vì đã grow ở trên rồi)
                 self.score += 10
             else:
-                # Nếu không ăn mồi thì xóa đuôi đi để giữ nguyên độ dài
-                # Điều này tạo ra hiệu ứng di chuyển
                 self.snake.trim()
 
-            # Kiểm tra va chạm
             if (self.snake.x >= SCREEN_WIDTH or self.snake.x < 0 or 
                 self.snake.y >= SCREEN_HEIGHT or self.snake.y < 0):
                 self.is_game_over = True
@@ -72,7 +64,6 @@ class GameScreen:
                 if block == [self.snake.x, self.snake.y]:
                     self.is_game_over = True
 
-        # 3. Vẽ
         self.screen.fill(BLUE if not self.is_paused else DARK_GRAY)
         self.food.draw(self.screen)
         self.snake.draw(self.screen)
@@ -83,17 +74,15 @@ class GameScreen:
         if self.is_paused:
             self.draw_overlay("Press SPACE to start")
         
-        return None # Vẫn ở lại màn hình game
+        return None
 
     def logic_game_over(self, events):
-        # Lưu điểm 1 lần duy nhất
         if not self.saved_to_db:
             self.db.add_record(self.score)
             self.saved_to_db = True
 
         mouse_pos = pygame.mouse.get_pos()
         
-        # Vẽ màn hình thua
         draw_text_center(self.screen, "END!", self.font_title, RED, SCREEN_WIDTH/2, 150)
         draw_text_center(self.screen, f"TOTAL SCORE: {self.score}", self.font_text, WHITE, SCREEN_WIDTH/2, 250)
         
@@ -105,11 +94,11 @@ class GameScreen:
         for event in events:
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if self.btn_restart.is_clicked(mouse_pos):
-                    self.reset() # Reset game
-                    return None # Ở lại màn hình game để chơi tiếp
+                    self.reset()
+                    return None 
                 elif self.btn_home.is_clicked(mouse_pos):
                     self.reset()
-                    return MENU # Quay về menu
+                    return MENU 
         return None
 
     def draw_overlay(self, text):

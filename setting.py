@@ -14,7 +14,6 @@ DARK_GRAY = (50, 50, 50)
 # Game Config
 BLOCK_SIZE = 20
 
-# Biến toàn cục để lưu cấu hình thay đổi được
 GAME_CONFIG = {
         'speed': 15,
         'difficulty': 'Normal'

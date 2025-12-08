@@ -13,7 +13,6 @@ class Snake:
         self.y_change = 0
 
     def change_direction(self, direction):
-        """Thay đổi hướng di chuyển dựa trên phím bấm"""
         if direction == 'LEFT' and self.x_change == 0:
             self.x_change = -BLOCK_SIZE
             self.y_change = 0
@@ -33,15 +32,12 @@ class Snake:
         self.y += self.y_change
 
     def grow(self):
-        """Thêm đầu mới vào danh sách thân rắn"""
         self.body.append([self.x, self.y])
 
     def trim(self):
-        """Xóa phần đuôi khi di chuyển (nếu không ăn mồi)"""
         if len(self.body) > 1:
             del self.body[0]
 
     def draw(self, surface):
-        """Vẽ rắn lên màn hình"""
         for block in self.body:
             pygame.draw.rect(surface, BLACK, [block[0], block[1], BLOCK_SIZE, BLOCK_SIZE])
